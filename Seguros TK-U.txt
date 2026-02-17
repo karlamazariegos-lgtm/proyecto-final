@@ -1,0 +1,32 @@
+// Seguros TK-U
+// Precio base
+var precioBase = 2000;
+var total = precioBase;
+// Calculo para recargo de edad 
+function calcularRecargo(edad) {
+if (edad >= 18 && edad <= 24) {
+return precioBase * 0.10;
+} else if (edad >= 25 && edad <= 49) {
+return precioBase * 0.20;
+} else if (edad >= 50) {
+return precioBase * 0.30
+} else {
+alert("No se puede asegurar a menores de edad. ingrese una edad valida")
+}
+}
+// Edad del asegurado
+var edadAsegurado = Number(prompt("Ingrese la edad del asegurado:"));
+total += calcularRecargo(edadAsegurado);
+// si tiene cónyuge
+var tieneConyuge = prompt("¿Tiene cónyuge? (si o no)");
+if (tieneConyuge.toLowerCase() === "si") {
+var edadConyuge = Number(prompt("Ingrese la edad del cónyuge:"));
+total += calcularRecargo(edadConyuge);
+}
+// si tiene hijos
+var cantidadHijos = Number(prompt("¿Cuántos hijos tiene?"));
+if (cantidadHijos > 0) {
+total += cantidadHijos * (precioBase * 0.20);
+}
+// Cotizacion final 
+alert("El total de la cotización es: Q" + total);
